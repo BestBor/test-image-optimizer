@@ -1,13 +1,9 @@
-import sharp from "sharp";
+import express from "express";
 
-const optimizeImage= async(imageURL: string) => {
-    try {
-        await sharp(imageURL)
-        .jpeg({
-            quality: 80,
-        })
-        .toFile("output.jpg")
-    } catch (error) {
-        console.log(error);
-    }
-}
+const app = express();
+
+app.use(express.static("public"));
+
+app.listen(3000, () => {
+    console.log("server running on port 3000");
+})
