@@ -1,6 +1,6 @@
 import sharp from "sharp";
 
-export const optimizeImage= async (imageURL: string) => {
+export const optimizeImage= async (imageURL: Buffer<ArrayBufferLike>) => {
     try {
         await sharp(imageURL)
         .jpeg({

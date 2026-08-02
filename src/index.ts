@@ -7,15 +7,18 @@ const app = express();
 const storage = multer.memoryStorage();
 const upload = multer({storage})
 
-
 app.use(express.static("public"));
 app.use(json())
 app.use(urlencoded({extended: true}))
 
-app.post("/", async (req, res) => {
-    console.log(req.body);
-    const {image} = req.body;
-    await optimizeImage(image)
+app.post("/upload", upload.single("image"), async (req, res) => {
+    if(!req.file) {
+        return res.json({ok: false, msg: "No se puede leer req.file"})
+    }
+    const {buffer} = req.file
+    if (!buffer) {
+        return res.json({ok: false, msg: "No se puede leer el buffer"})
+    }
     res.json({ok: true})
 })
 
