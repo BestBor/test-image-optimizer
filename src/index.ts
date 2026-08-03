@@ -15,11 +15,21 @@ app.post("/upload", upload.single("image"), async (req, res) => {
     if(!req.file) {
         return res.json({ok: false, msg: "No se puede leer req.file"})
     }
+
     const {buffer} = req.file
     if (!buffer) {
         return res.json({ok: false, msg: "No se puede leer el buffer"})
     }
-    res.json({ok: true})
+    
+    try {
+        const optBuffer = await optimizeImage(buffer)
+        res.set("Content-Type", "image/jpeg");
+        res.set("Content-Disposition", "attachment; filename=optimized-image.jpg")
+        res.send(optBuffer)
+    } catch (error) {
+        console.log(error);
+        res.json({ok: false})
+    }
 })
 
 app.listen(3000, () => {
